@@ -3,16 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BelajarPas - Kuis Mini</title>
+    <title>BelajarPas — Tahu Seberapa Pintar Kamu dalam 2 Menit</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap");
-
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
       }
-
       body {
         font-family: "Space Grotesk", "Segoe UI", sans-serif;
         background: #f4f1e8;
@@ -20,543 +18,322 @@
           linear-gradient(#00000012 1px, transparent 1px),
           linear-gradient(90deg, #00000012 1px, transparent 1px);
         background-size: 28px 28px;
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 24px;
         color: #000;
+        line-height: 1.5;
       }
-
-      .card {
-        background: #fff;
-        border: 4px solid #000;
-        box-shadow: 10px 10px 0 #000;
-        max-width: 580px;
-        width: 100%;
-        padding: 32px;
-        position: relative;
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 20px;
       }
-
-      /* Decorative corner tag */
-      .card::before {
-        content: "★";
-        position: absolute;
-        top: -22px;
-        right: -22px;
-        width: 44px;
-        height: 44px;
-        background: #ffd23f;
-        border: 4px solid #000;
-        box-shadow: 4px 4px 0 #000;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.3rem;
+      section {
+        padding: 48px 0;
       }
-
-      h1 {
-        font-size: 2rem;
+      h1,
+      h2 {
         font-weight: 700;
-        letter-spacing: -1px;
         text-transform: uppercase;
-        margin-bottom: 6px;
-        line-height: 1;
+        letter-spacing: -1px;
+        line-height: 1.05;
       }
-
-      .subtitle {
-        font-size: 0.95rem;
-        font-weight: 500;
-        margin-bottom: 22px;
-        color: #000;
-        background: #a0e7e5;
+      h1 {
+        font-size: clamp(2rem, 7vw, 3.2rem);
+      }
+      h2 {
+        font-size: clamp(1.4rem, 5vw, 2rem);
+        margin-bottom: 18px;
+      }
+      p {
+        font-size: 1rem;
+      }
+      .tag {
         display: inline-block;
-        padding: 4px 10px;
-        border: 2px solid #000;
-      }
-
-      .progress-bar {
-        height: 18px;
-        background: #fff;
+        background: #a0e7e5;
         border: 3px solid #000;
-        margin-bottom: 22px;
-        overflow: hidden;
-      }
-
-      .progress-fill {
-        height: 100%;
-        width: 0%;
-        background: #ff6b6b;
-        border-right: 3px solid #000;
-        transition: width 0.3s steps(6, end);
-      }
-
-      .greeting {
-        font-size: 0.85rem;
+        padding: 4px 10px;
         font-weight: 700;
+        font-size: 0.8rem;
         text-transform: uppercase;
         letter-spacing: 1px;
-        margin-bottom: 10px;
+        margin-bottom: 14px;
       }
-
-      .question {
-        font-size: 1.2rem;
-        font-weight: 700;
-        line-height: 1.35;
-        margin-bottom: 18px;
-        background: #ffd23f;
-        padding: 12px 14px;
-        border: 3px solid #000;
-        box-shadow: 4px 4px 0 #000;
-      }
-
-      .options {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .option {
-        padding: 13px 16px;
-        border: 3px solid #000;
-        background: #fff;
-        font-size: 1rem;
-        font-weight: 500;
-        cursor: pointer;
-        box-shadow: 4px 4px 0 #000;
-        transition:
-          transform 0.08s ease,
-          box-shadow 0.08s ease,
-          background 0.08s ease;
-        user-select: none;
-      }
-
-      .option:hover {
-        background: #faf0ba;
-      }
-
-      .option:active {
-        transform: translate(3px, 3px);
-        box-shadow: 1px 1px 0 #000;
-      }
-
-      .option.selected {
-        background: #a0e7e5;
-        font-weight: 700;
-      }
-
       .btn {
-        margin-top: 24px;
-        width: 100%;
-        padding: 15px;
-        border: 3px solid #000;
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
         background: #ffd23f;
         color: #000;
+        border: 3px solid #000;
+        padding: 16px 24px;
         font-family: inherit;
-        font-size: 1.05rem;
+        font-size: 1.1rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 1px;
         cursor: pointer;
         box-shadow: 5px 5px 0 #000;
         transition:
-          transform 0.08s ease,
-          box-shadow 0.08s ease,
-          background 0.08s ease;
+          transform 0.08s,
+          box-shadow 0.08s,
+          background 0.08s;
       }
-
       .btn:hover {
         background: #ffe27a;
       }
-
       .btn:active {
         transform: translate(4px, 4px);
         box-shadow: 1px 1px 0 #000;
       }
-
-      .btn:disabled {
-        background: #d9d9d9;
-        cursor: not-allowed;
-        box-shadow: 5px 5px 0 #888;
-        transform: none;
-      }
-
-      .field {
-        margin-bottom: 16px;
-      }
-
-      .field label {
+      .btn-full {
         display: block;
-        font-size: 0.85rem;
+        width: 100%;
+      }
+      .hero {
+        text-align: center;
+        padding-top: 64px;
+      }
+      .hero p {
+        margin: 18px auto 26px;
+        max-width: 520px;
+        font-size: 1.05rem;
+      }
+      .hero-note {
+        font-size: 0.8rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 1px;
-        margin-bottom: 6px;
+        margin-top: 16px;
       }
-
-      .field input {
-        width: 100%;
-        padding: 12px 14px;
-        border: 3px solid #000;
+      .card {
         background: #fff;
-        font-family: inherit;
+        border: 3px solid #000;
+        box-shadow: 5px 5px 0 #000;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+        font-weight: 500;
+      }
+      .card b {
+        display: block;
         font-size: 1rem;
-        outline: none;
+        margin-bottom: 4px;
+      }
+      .grid {
+        display: grid;
+        gap: 14px;
+      }
+      @media (min-width: 640px) {
+        .grid-2 {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .pillar {
+        background: #ffd23f;
+        border: 3px solid #000;
         box-shadow: 4px 4px 0 #000;
-        transition: background 0.1s ease;
+        padding: 16px;
       }
-
-      .field input:focus {
-        background: #a0e7e5;
+      .pillar b {
+        text-transform: uppercase;
+        letter-spacing: 1px;
       }
-
-      .error {
-        color: #000;
+      .step {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        background: #fff;
+        border: 3px solid #000;
+        box-shadow: 4px 4px 0 #000;
+        padding: 16px;
+        margin-bottom: 14px;
+      }
+      .step-num {
+        flex: 0 0 auto;
+        width: 40px;
+        height: 40px;
         background: #ff6b6b;
         border: 3px solid #000;
-        padding: 10px 12px;
-        font-size: 0.85rem;
-        font-weight: 700;
-        margin-top: 8px;
-        display: none;
-        box-shadow: 3px 3px 0 #000;
-      }
-
-      /* ---- RESULT ---- */
-      .score-circle {
-        width: 150px;
-        height: 150px;
-        border: 4px solid #000;
-        box-shadow: 8px 8px 0 #000;
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        margin: 18px auto 22px;
-        background: #ffd23f;
-      }
-
-      .score-circle .num {
-        font-size: 2.6rem;
         font-weight: 700;
-        line-height: 1;
+        font-size: 1.2rem;
       }
-
-      .score-circle .lbl {
+      .quote {
+        background: #a0e7e5;
+        border: 3px solid #000;
+        box-shadow: 4px 4px 0 #000;
+        padding: 16px;
+        font-style: italic;
+      }
+      .quote span {
+        display: block;
+        font-style: normal;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 10px;
+      }
+      .cta-final {
+        text-align: center;
+        background: #ffd23f;
+        border: 4px solid #000;
+        box-shadow: 10px 10px 0 #000;
+        padding: 36px 24px;
+      }
+      .cta-final h2 {
+        margin-bottom: 10px;
+      }
+      .cta-final p {
+        margin-bottom: 22px;
+      }
+      footer {
+        text-align: center;
+        padding: 30px 20px 40px;
         font-size: 0.8rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 1px;
       }
-
-      #scoreMessage {
-        text-align: center;
-        font-weight: 700;
-        font-size: 1.1rem;
-        text-transform: uppercase;
-        margin-bottom: 16px;
-      }
-
-      .tips {
-        background: #a0e7e5;
-        border: 3px solid #000;
-        box-shadow: 5px 5px 0 #000;
-        padding: 14px 16px;
-        margin-top: 8px;
-        font-size: 0.92rem;
-        line-height: 1.6;
-      }
-
-      .tips strong {
-        text-transform: uppercase;
-      }
-
-      .review {
-        margin-top: 22px;
-        font-size: 0.88rem;
-        border-top: 3px solid #000;
-        padding-top: 12px;
-      }
-
-      .review > strong {
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        display: block;
-        margin-bottom: 8px;
-      }
-
-      .review-item {
-        padding: 8px 10px;
-        margin-bottom: 6px;
-        border: 2px solid #000;
+      .sticky-cta {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 10px 16px;
         background: #fff;
-        font-weight: 500;
-      }
-
-      .review-item.correct {
-        background: #b8f2b0;
-      }
-      .review-item.wrong {
-        background: #ffc2c2;
-      }
-
-      .result-greeting {
-        font-size: 0.85rem;
-        font-weight: 700;
-        text-align: center;
-        background: #ffd23f;
-        border: 3px solid #000;
-        padding: 8px 12px;
-        box-shadow: 4px 4px 0 #000;
-        margin-bottom: 6px;
-        word-break: break-word;
-      }
-
-      .hidden {
+        border-top: 3px solid #000;
+        z-index: 50;
         display: none;
+      }
+      .sticky-cta .btn {
+        width: 100%;
+        padding: 13px;
+      }
+      @media (max-width: 639px) {
+        .sticky-cta {
+          display: block;
+        }
+        body {
+          padding-bottom: 78px;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="card">
-      <!-- ====== SCREEN 1: KUIS ====== -->
-      <div id="quizScreen">
-        <h1>BelajarPas</h1>
-        <p class="subtitle">Kuis Mini — 8 Pertanyaan</p>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-        <p class="greeting" id="questionCounter">Pertanyaan 1 dari 8</p>
-        <p class="question" id="questionText"></p>
-        <div class="options" id="optionsBox"></div>
-        <button class="btn" id="nextBtn" disabled>Lanjut →</button>
-      </div>
+    <div class="wrap">
+      <section class="hero">
+        <span class="tag">Kuis Mini · 8 Pertanyaan</span>
+        <h1>Tahu Seberapa Pintar Kamu dalam 2 Menit?</h1>
+        <p>
+          BelajarPas memberi skor instan, review jawaban, dan tips belajar —
+          tanpa daftar, tanpa ribet.
+        </p>
+        <a href="quiz.html" class="btn btn-full">Mulai Kuis Gratis →</a>
+        <p class="hero-note">Gratis · Tanpa Login · Hasil Langsung</p>
+      </section>
 
-      <!-- ====== SCREEN 2: FORM ====== -->
-      <div id="formScreen" class="hidden">
-        <h1>Hampir Selesai!</h1>
-        <p class="subtitle">Isi data untuk lihat hasil</p>
-        <div class="field">
-          <label for="nameInput">Nama Lengkap</label>
-          <input
-            type="text"
-            id="nameInput"
-            placeholder="Contoh: Budi Santoso"
-          />
+      <section>
+        <h2>Pernah Merasa Begini?</h2>
+        <div class="card">
+          <b>😩 Belajar lama, tapi nggak tahu seberapa paham.</b>Tanpa ukuran,
+          belajar cuma terasa seperti membaca ulang.
         </div>
-        <div class="field">
-          <label for="emailInput">Email</label>
-          <input
-            type="email"
-            id="emailInput"
-            placeholder="Contoh: budi@email.com"
-          />
+        <div class="card">
+          <b>🤔 Ingin latihan soal, malah nyasar ke situs penuh iklan.</b>Pop-up
+          di mana-mana bikin fokus hilang.
         </div>
-        <p class="error" id="formError">Isi nama & email yang valid!</p>
-        <button class="btn" id="submitBtn">Lihat Hasil →</button>
-      </div>
+        <div class="card">
+          <b>📵 Males daftar akun cuma buat satu kuis kecil.</b>Ribet sebelum
+          mulai.
+        </div>
+      </section>
 
-      <!-- ====== SCREEN 3: HASIL ====== -->
-      <div id="resultScreen" class="hidden">
-        <h1>Hasil Kuis</h1>
-        <p class="result-greeting" id="resultGreeting"></p>
-        <div class="score-circle" id="scoreCircle">
-          <span class="num" id="scoreNum">0</span>
-          <span class="lbl" id="scoreLbl">dari 8</span>
+      <section>
+        <h2>BelajarPas: Ukur Dulu, Baru Belajar</h2>
+        <div class="grid grid-2">
+          <div class="pillar">
+            <b>⚡ Cepat</b><br />Selesai 2 menit, cukup 8 pertanyaan.
+          </div>
+          <div class="pillar">
+            <b>🔍 Jujur</b><br />Skor & review jawaban tampil transparan.
+          </div>
+          <div class="pillar">
+            <b>💡 Bermanfaat</b><br />Tips belajar yang bisa langsung dipakai.
+          </div>
         </div>
-        <p id="scoreMessage"></p>
-        <div class="tips" id="tipsBox"></div>
-        <div class="review" id="reviewBox"></div>
-        <button class="btn" id="restartBtn">Coba Lagi</button>
-      </div>
+      </section>
+
+      <section>
+        <h2>Yang Kamu Dapat</h2>
+        <div class="card">
+          <b>✅ Skor instan</b>Tahu posisimu dalam sekali lihat.
+        </div>
+        <div class="card">
+          <b>📊 Review jawaban</b>Lihat mana yang benar dan salah.
+        </div>
+        <div class="card">
+          <b>💡 Tips personal</b>Saran belajar sesuai rentang skor.
+        </div>
+        <div class="card">
+          <b>🔓 Tanpa hambatan</b>Tanpa login, tanpa database, tanpa spam.
+        </div>
+      </section>
+
+      <section>
+        <h2>Cuma 3 Langkah</h2>
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <b>Jawab 8 pertanyaan</b><br />Pilihan ganda, santai, tanpa timer.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <b>Isi nama & email</b><br />Untuk personalisasi hasil. Data tidak
+            disimpan.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <b>Lihat hasil & tips</b><br />Skor, review, dan saran langsung
+            muncul.
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Kata Mereka yang Sudah Coba</h2>
+        <div class="quote">
+          "Cuma 2 menit, tapi bikin sadar bagian mana yang perlu diulang."<span
+            >— Rina, mahasiswa</span
+          >
+        </div>
+        <div class="quote" style="margin-top: 14px">
+          "Suka sama tips-nya, nggak generik."<span>— Adi, karyawan</span>
+        </div>
+        <div class="quote" style="margin-top: 14px">
+          "Nggak perlu daftar, langsung main. Simpel."<span>— Sari, guru</span>
+        </div>
+      </section>
+
+      <section>
+        <div class="cta-final">
+          <h2>Siap Tahu Skormu?</h2>
+          <p>Gratis, tanpa login, hasil keluar dalam hitungan detik.</p>
+          <a href="quiz.html" class="btn btn-full">Mulai Kuis Sekarang →</a>
+        </div>
+      </section>
     </div>
 
-    <script>
-      /* ============ DATA 8 PERTANYAAN ============ */
-      const questions = [
-        {
-          q: "Ibu kota Indonesia adalah...",
-          options: ["Bandung", "Jakarta", "Surabaya", "Medan"],
-          answer: 1,
-        },
-        {
-          q: "Planet terdekat dengan Matahari adalah...",
-          options: ["Venus", "Bumi", "Merkurius", "Mars"],
-          answer: 2,
-        },
-        {
-          q: "Hasil dari 12 × 8 adalah...",
-          options: ["86", "96", "108", "92"],
-          answer: 1,
-        },
-        {
-          q: "Siapa penemu bola lampu pijar?",
-          options: [
-            "Nikola Tesla",
-            "Thomas Edison",
-            "Alexander Bell",
-            "Albert Einstein",
-          ],
-          answer: 1,
-        },
-        {
-          q: "Bahasa pemrograman yang dijalankan di browser adalah...",
-          options: ["Python", "Java", "JavaScript", "C++"],
-          answer: 2,
-        },
-        {
-          q: "Lambang kimia untuk air adalah...",
-          options: ["H2O", "CO2", "O2", "NaCl"],
-          answer: 0,
-        },
-        {
-          q: "Hewan tercepat di darat adalah...",
-          options: ["Singa", "Cheetah", "Kuda", "Rusa"],
-          answer: 1,
-        },
-        {
-          q: "Berapa jumlah pemain inti dalam satu tim sepak bola?",
-          options: ["9", "10", "11", "12"],
-          answer: 2,
-        },
-      ];
+    <footer>
+      © 2026 BelajarPas · Dibuat untuk latihan · Kebijakan Privasi · Kontak
+    </footer>
 
-      /* ============ STATE ============ */
-      let current = 0;
-      let answers = new Array(questions.length).fill(null);
-      let userData = { name: "", email: "" };
-
-      /* ============ ELEMEN ============ */
-      const quizScreen = document.getElementById("quizScreen");
-      const formScreen = document.getElementById("formScreen");
-      const resultScreen = document.getElementById("resultScreen");
-      const questionText = document.getElementById("questionText");
-      const optionsBox = document.getElementById("optionsBox");
-      const nextBtn = document.getElementById("nextBtn");
-      const progressFill = document.getElementById("progressFill");
-      const questionCounter = document.getElementById("questionCounter");
-
-      /* ============ RENDER PERTANYAAN ============ */
-      function renderQuestion() {
-        const q = questions[current];
-        questionText.textContent = q.q;
-        questionCounter.textContent = `Pertanyaan ${current + 1} / ${questions.length}`;
-        progressFill.style.width = (current / questions.length) * 100 + "%";
-        optionsBox.innerHTML = "";
-        q.options.forEach((opt, i) => {
-          const div = document.createElement("div");
-          div.className =
-            "option" + (answers[current] === i ? " selected" : "");
-          div.textContent = opt;
-          div.onclick = () => {
-            answers[current] = i;
-            [...optionsBox.children].forEach((c) =>
-              c.classList.remove("selected"),
-            );
-            div.classList.add("selected");
-            nextBtn.disabled = false;
-          };
-          optionsBox.appendChild(div);
-        });
-        nextBtn.disabled = answers[current] === null;
-        nextBtn.textContent =
-          current === questions.length - 1 ? "Selesai ✓" : "Lanjut →";
-      }
-
-      /* ============ NAVIGASI ============ */
-      nextBtn.onclick = () => {
-        if (answers[current] === null) return;
-        if (current < questions.length - 1) {
-          current++;
-          renderQuestion();
-        } else {
-          progressFill.style.width = "100%";
-          quizScreen.classList.add("hidden");
-          formScreen.classList.remove("hidden");
-          document.getElementById("nameInput").focus();
-        }
-      };
-
-      /* ============ VALIDASI FORM ============ */
-      document.getElementById("submitBtn").onclick = () => {
-        const name = document.getElementById("nameInput").value.trim();
-        const email = document.getElementById("emailInput").value.trim();
-        const err = document.getElementById("formError");
-        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-        if (!name || !emailValid) {
-          err.style.display = "block";
-          return;
-        }
-        err.style.display = "none";
-        userData = { name, email };
-        showResult();
-      };
-
-      /* ============ HASIL ============ */
-      function showResult() {
-        formScreen.classList.add("hidden");
-        resultScreen.classList.remove("hidden");
-
-        let score = 0;
-        questions.forEach((q, i) => {
-          if (answers[i] === q.answer) score++;
-        });
-
-        const total = questions.length;
-        const percent = Math.round((score / total) * 100);
-
-        document.getElementById("resultGreeting").textContent =
-          `Terima kasih, ${userData.name}! (${userData.email})`;
-
-        document.getElementById("scoreNum").textContent = score;
-        document.getElementById("scoreLbl").textContent = `dari ${total}`;
-
-        const circle = document.getElementById("scoreCircle");
-        const msg = document.getElementById("scoreMessage");
-        const tips = document.getElementById("tipsBox");
-
-        if (percent >= 80) {
-          circle.style.background = "#b8f2b0";
-          msg.textContent = "Luar Biasa! 🎉";
-          tips.innerHTML = `<strong>Tips:</strong> Kemampuanmu sudah sangat baik. Coba tantang dirimu dengan materi yang lebih sulit atau ajarkan temanmu agar makin paham.`;
-        } else if (percent >= 50) {
-          circle.style.background = "#ffd23f";
-          msg.textContent = "Cukup Baik! 👍";
-          tips.innerHTML = `<strong>Tips:</strong> Kamu sudah di jalur yang tepat. Tinjau kembali soal yang salah, lalu ulangi kuis ini dalam beberapa hari untuk menguatkan ingatan.`;
-        } else {
-          circle.style.background = "#ff6b6b";
-          msg.textContent = "Jangan Menyerah! 💪";
-          tips.innerHTML = `<strong>Tips:</strong> Belajar sedikit tapi rutin lebih efektif daripada belajar banyak sekaligus. Pelajari kembali dasar-dasarnya, lalu coba lagi — kamu pasti bisa!`;
-        }
-
-        const review = document.getElementById("reviewBox");
-        review.innerHTML = "<strong>Review Jawaban:</strong>";
-        questions.forEach((q, i) => {
-          const ok = answers[i] === q.answer;
-          const item = document.createElement("div");
-          item.className = "review-item " + (ok ? "correct" : "wrong");
-          item.textContent = `${i + 1}. ${q.q} — ${ok ? "Benar ✓" : "Salah ✗ (Jawaban: " + q.options[q.answer] + ")"}`;
-          review.appendChild(item);
-        });
-      }
-
-      /* ============ RESTART ============ */
-      document.getElementById("restartBtn").onclick = () => {
-        current = 0;
-        answers = new Array(questions.length).fill(null);
-        userData = { name: "", email: "" };
-        document.getElementById("nameInput").value = "";
-        document.getElementById("emailInput").value = "";
-        document.getElementById("formError").style.display = "none";
-        resultScreen.classList.add("hidden");
-        quizScreen.classList.remove("hidden");
-        progressFill.style.width = "0%";
-        renderQuestion();
-      };
-
-      /* ============ INIT ============ */
-      renderQuestion();
-    </script>
+    <div class="sticky-cta">
+      <a href="quiz.html" class="btn">Mulai Kuis →</a>
+    </div>
   </body>
 </html>
